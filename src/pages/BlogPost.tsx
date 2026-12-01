@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTASection } from "@/components/sections/CTASection";
+import { RelatedGuides } from "@/components/sections/RelatedGuides";
 import { getBlogPost } from "@/data/blog";
 import { useLanguage } from "@/context/LanguageContext";
 import NotFound from "@/pages/NotFound";
@@ -140,6 +141,8 @@ export default function BlogPost() {
           </div>
         </Container>
       </section>
+
+      <RelatedGuides service={post.relatedService} excludeSlug={post.slug} />
 
       <CTASection />
     </>

@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTASection } from "@/components/sections/CTASection";
+import { RelatedGuides } from "@/components/sections/RelatedGuides";
 import { Link } from "@/components/i18n/LocalizedLink";
 import { services } from "@/data/services";
 import { getIndustry, getIndustryText, serviceLabels, solutionHeading } from "@/data/industries";
@@ -212,6 +213,8 @@ export default function SolutionPage() {
           )}
         </Container>
       </section>
+
+      <RelatedGuides service={service.slug} limit={2} />
 
       <CTASection />
     </>

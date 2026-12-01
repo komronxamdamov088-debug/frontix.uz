@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { getAttribution } from "@/lib/attribution";
 import { motion, AnimatePresence } from "framer-motion";
 import { Send, Phone, Mail, MapPin, CheckCircle2, ArrowRight, Loader2 } from "lucide-react";
 import { Seo, breadcrumbJsonLd } from "@/components/Seo";
@@ -90,7 +91,7 @@ export default function Contact() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, ...getAttribution() }),
       });
       if (!res.ok) throw new Error("request failed");
       setSubmitted(true);

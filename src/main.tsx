@@ -5,6 +5,9 @@ import { ThemeProvider } from "@/context/ThemeContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import App, { SolutionPage, isSolutionPagePath } from "./App.tsx";
 import "./index.css";
+import { captureAttribution } from "@/lib/attribution";
+
+captureAttribution();
 
 function render() {
   createRoot(document.getElementById("root")!).render(

@@ -20,6 +20,8 @@ export const BLOG_SLUGS = [
   "chat-bot-dlya-salona-krasoty-tashkent",
   "crm-dlya-kliniki-tashkent",
   "tayyor-crm-yoki-maxsus-crm",
+  "google-yandex-xaritada-biznes-qanday-topiladi",
+  "telegram-bot-restoran-uchun-buyurtma-va-tolov",
 ];
 
 export const BLOG_ROUTES = BLOG_SLUGS.map((slug) => `/blog/${slug}`);

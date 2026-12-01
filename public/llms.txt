@@ -102,6 +102,8 @@ Sayt uch tilda mavjud: o'zbekcha (prefikssiz URL), ruscha (`/ru/...`) va inglizc
   - [Go'zallik saloni uchun chat-bot](https://frontix.uz/blog/chat-bot-dlya-salona-krasoty-tashkent)
   - [Klinika uchun CRM Toshkentda](https://frontix.uz/blog/crm-dlya-kliniki-tashkent)
   - [Tayyor CRM yoki maxsus CRM: qaysi biri mos](https://frontix.uz/blog/tayyor-crm-yoki-maxsus-crm)
+  - [Biznesni Google va Yandex xaritada qanday topishadi](https://frontix.uz/blog/google-yandex-xaritada-biznes-qanday-topiladi)
+  - [Restoran uchun Telegram bot: buyurtma, bron va to'lov](https://frontix.uz/blog/telegram-bot-restoran-uchun-buyurtma-va-tolov)
 
 ## Aloqa
 

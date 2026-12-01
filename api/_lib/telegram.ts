@@ -4,6 +4,8 @@ export interface ContactPayload {
   telegram?: string;
   service?: string;
   message?: string;
+  source?: string;
+  landing?: string;
 }
 
 export interface ContactResult {
@@ -37,6 +39,8 @@ export async function sendContact(
   const telegram = clean(payload?.telegram);
   const service = clean(payload?.service);
   const message = clean(payload?.message);
+  const source = clean(payload?.source).slice(0, 120);
+  const landing = clean(payload?.landing).slice(0, 200);
 
   if (!name || !phone || !service || !message) {
     return { status: 400, body: { error: "Missing required fields" } };
@@ -49,6 +53,7 @@ export async function sendContact(
     telegram ? `✈️ Telegram: ${telegram}` : null,
     `🛠 Xizmat: ${service}`,
     `📝 Tavsif: ${message}`,
+    `📍 Manba: ${source || "noma'lum"}${landing ? ` (${landing})` : ""}`,
   ]
     .filter(Boolean)
     .join("\n");

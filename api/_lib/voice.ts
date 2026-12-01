@@ -90,6 +90,8 @@ export async function saveVoiceLead(
 ): Promise<{ status: number; body: { ok: true } | { error: string } }> {
   if (!lead?.name || !lead?.contact) return { status: 400, body: { error: "missing_fields" } };
   const cap = (v?: string) => (typeof v === "string" ? v.slice(0, 500) : undefined);
+  const src = lead as Lead & { source?: string; landing?: string };
+  const origin = src.source ? ` | 📍 Manba: ${cap(src.source)}${src.landing ? ` (${cap(src.landing)})` : ""}` : "";
   await sendLead(
     {
       name: cap(lead.name),
@@ -98,7 +100,7 @@ export async function saveVoiceLead(
       need: cap(lead.need),
       timing: cap(lead.timing),
       type: cap(lead.type),
-      summary: cap(lead.summary ? `🎙 ${lead.summary}` : "🎙 ovozli suhbat"),
+      summary: cap((lead.summary ? `🎙 ${lead.summary}` : "🎙 ovozli suhbat") + origin),
     },
     token,
     chatIds,

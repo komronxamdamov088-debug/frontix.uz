@@ -35,7 +35,12 @@ const PAGE_PATHS = [
   ...PROJECT_ROUTES,
 ];
 const LANG_PREFIXES = ["", "/ru", "/en"];
-const ROUTES = LANG_PREFIXES.flatMap((prefix) => PAGE_PATHS.map((p) => (prefix + (p === "/" ? "" : p)) || "/"));
+const PAGE_ROUTES = LANG_PREFIXES.flatMap((prefix) => PAGE_PATHS.map((p) => (prefix + (p === "/" ? "" : p)) || "/"));
+// Unknown URLs must answer with a real HTTP 404 (not the homepage with 200),
+// so vercel.json has no catch-all rewrite and Vercel serves dist/404.html.
+const NOT_FOUND_ROUTE = "/__404__";
+const ROUTES = [...PAGE_ROUTES, NOT_FOUND_ROUTE];
+const MIN_SUCCESS_RATIO = 0.95;
 
 function waitForServer(url, timeoutMs = 20000) {
   const start = Date.now();
@@ -104,9 +109,10 @@ async function run() {
     // others — catch per-route and keep going.
     const failed = [];
 
-    async function capture(page, route) {
+    async function capture(page, route, attempt = 1) {
       try {
-        await page.goto(`http://localhost:${PORT}${route}`, { waitUntil: "networkidle", timeout: 30000 });
+        const url = route === NOT_FOUND_ROUTE ? "/this-page-does-not-exist" : route;
+        await page.goto(`http://localhost:${PORT}${url}`, { waitUntil: "networkidle", timeout: 30000 });
         // "attached", not the default "visible": visibility checks need a
         // rendered frame, which a background tab may not produce promptly.
         await page.waitForSelector("footer", { state: "attached", timeout: 15000 });
@@ -118,9 +124,15 @@ async function run() {
           document.documentElement.setAttribute("data-prerendered", "true");
         });
         const html = "<!doctype html>\n" + (await page.content());
+        // A blank capture (stale shell, lazy content not rendered yet) would
+        // ship a page with no H1/content. Treat it as a failure so it retries.
+        if (!/<h1[\s>]/.test(html) || html.length < 15000) {
+          throw new Error(`incomplete render (${html.length} bytes, h1=${/<h1[\s>]/.test(html)})`);
+        }
         const outDir = route === "/" ? DIST : join(DIST, route.slice(1));
         captured.push({ route, outDir, html });
       } catch (err) {
+        if (attempt < 2) return capture(page, route, attempt + 1);
         failed.push(route);
         console.warn(`[prerender] failed on ${route} (skipping):`, err.message);
       }
@@ -142,7 +154,19 @@ async function run() {
       }),
     );
 
+    // Fail closed: without the SPA catch-all rewrite, a route that wasn't
+    // prerendered is a real 404 in production. Abort the build (Vercel keeps
+    // the previous good deployment) rather than ship a broken site.
+    if (captured.length < ROUTES.length * MIN_SUCCESS_RATIO) {
+      throw new Error(`only ${captured.length}/${ROUTES.length} routes rendered`);
+    }
+
     for (const { route, outDir, html } of captured) {
+      if (route === NOT_FOUND_ROUTE) {
+        writeFileSync(join(DIST, "404.html"), html, "utf-8");
+        console.log("[prerender] 404 -> dist/404.html");
+        continue;
+      }
       if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true });
       writeFileSync(join(outDir, "index.html"), html, "utf-8");
       console.log(`[prerender] ${route} -> ${join(outDir, "index.html").replace(ROOT + "/", "")}`);
@@ -156,6 +180,6 @@ async function run() {
 }
 
 run().catch((err) => {
-  console.warn("[prerender] skipped (non-fatal):", err.message);
-  process.exit(0);
+  console.error("[prerender] FAILED:", err.message);
+  process.exit(1);
 });

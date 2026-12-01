@@ -429,4 +429,82 @@ export const blogEn: Record<string, BlogPostText> = {
         { question: "How do I choose a CRM?", answer: "Write down your process: if the key steps fit a ready-made system choose it, otherwise choose a custom one." },
       ],
   },
+  "google-yandex-xaritada-biznes-qanday-topiladi": {
+  "category": "Local SEO",
+  "title": "How customers find your business on Google and Yandex Maps",
+  "excerpt": "Customers search for services near them on Google Maps and Yandex Maps; with a complete listing, real reviews and a link to your site, you are found first.",
+  "sections": [
+    {
+      "heading": "Why the map listing comes before the website",
+      "body": "People searching 'website development in Tashkent' or 'restaurant near me' often see the top 3 map results first and only then open a site. Without a complete listing you simply do not appear there."
+    },
+    {
+      "heading": "Google Business Profile and Yandex Business",
+      "body": "Both are free. Create and verify a Google Business Profile and a Yandex Business (Yandex Maps) listing with name, address, phone, opening hours, services and a website link. Yandex is widely used in Uzbekistan, especially by Russian-speaking users, so maintain both."
+    },
+    {
+      "heading": "Keep your details identical everywhere",
+      "body": "Name, address and phone (NAP) should match on your site, Google, Yandex, 2GIS and social profiles. Inconsistencies reduce search engines' trust in the business."
+    },
+    {
+      "heading": "Reviews and photos",
+      "body": "After a job is done, ask customers, with their consent, for a one or two sentence review and reply to every review. Real photos of your office, process and finished work build trust. Faking or buying reviews breaks the rules and can get the listing suspended."
+    },
+    {
+      "heading": "Connect it to your website",
+      "body": "The listing link should lead to the relevant page of your site, and the site should confirm the listing through Organization markup and contact details. A fast mobile site with clear prices increases enquiries."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Google Business Profile paid?",
+      "answer": "No, creating a listing on Google Business Profile and Yandex Business is free."
+    },
+    {
+      "question": "Do I also need Yandex?",
+      "answer": "Yes, many users, especially Russian speakers, use Yandex Maps."
+    },
+    {
+      "question": "How long until results show?",
+      "answer": "The listing appears after verification, but rankings improve gradually with reviews and activity; no exact timeframe can be promised."
+    }
+  ]
+},
+  "telegram-bot-restoran-uchun-buyurtma-va-tolov": {
+  "category": "Telegram bot",
+  "title": "Telegram bot for restaurants: orders, bookings and payment",
+  "excerpt": "A restaurant Telegram bot shows the menu, takes orders and table bookings and sends a payment link; at FRONTIX a Telegram bot starts from $250.",
+  "sections": [
+    {
+      "heading": "What a bot gives a restaurant",
+      "body": "A guest opens the bot in Telegram, browses the menu, picks dishes and places an order or books a table. The host is no longer tied to the phone, and orders go straight to staff or a group chat."
+    },
+    {
+      "heading": "Core features",
+      "body": "Menu with photos, cart, delivery or pickup choice, table booking, promotion messages and order status reminders. Payment through Click or Payme can be added when needed."
+    },
+    {
+      "heading": "QR menu and bot together",
+      "body": "In the dining room guests open the menu through a QR code, while the bot handles delivery and advance booking. If both use the same menu, prices only need updating in one place."
+    },
+    {
+      "heading": "Price and timeline",
+      "body": "At FRONTIX a Telegram bot starts from $250 and a QR menu from $50. The final price depends on the number of features and integrations; we give an exact estimate in a free consultation."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How much does a restaurant bot cost?",
+      "answer": "At FRONTIX a Telegram bot starts from $250; the final price depends on features."
+    },
+    {
+      "question": "Can payment be connected?",
+      "answer": "Yes, payment can be connected through Click or Payme."
+    },
+    {
+      "question": "Does the bot replace a QR menu?",
+      "answer": "No, they complement each other: QR menu for the dining room, bot for delivery and booking."
+    }
+  ]
+},
 };

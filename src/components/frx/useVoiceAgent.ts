@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { getAttribution } from "@/lib/attribution";
 
 export type VoiceStatus = "idle" | "connecting" | "live" | "error";
 
@@ -196,7 +197,7 @@ export function useVoiceAgent({ onTranscript }: Options) {
                 const r = await fetch("/api/voice-lead", {
                   method: "POST",
                   headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify(fc.args ?? {}),
+                  body: JSON.stringify({ ...(fc.args ?? {}), ...getAttribution() }),
                 });
                 ok = r.ok;
               } catch {

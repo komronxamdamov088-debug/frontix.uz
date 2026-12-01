@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTASection } from "@/components/sections/CTASection";
+import { RelatedGuides } from "@/components/sections/RelatedGuides";
 import { serviceMockups } from "@/components/sections/services/ServiceMockups";
 import { Link } from "@/components/i18n/LocalizedLink";
 import { services } from "@/data/services";
@@ -311,6 +312,8 @@ export default function ServicePage() {
           </div>
         </Container>
       </section>
+
+      <RelatedGuides service={service.slug} />
 
       <CTASection />
     </>

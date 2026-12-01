@@ -12,6 +12,8 @@ interface SeoProps {
   keywords?: string;
   path?: string;
   jsonLd?: object | object[];
+  /** Keep this page out of the index (404 pages etc.). */
+  noindex?: boolean;
 }
 
 function setMeta(attr: "name" | "property", key: string, content: string) {
@@ -33,12 +35,33 @@ function clampDescription(text: string): string {
   return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:—–-]\s*$/, "") + "…";
 }
 
-export function Seo({ title, description: rawDescription, keywords, path = "/", jsonLd }: SeoProps) {
+const MAX_TITLE = 60;
+const TITLE_BREAKS = [": ", " — ", " – ", " - ", ", ", " | "];
+
+/**
+ * Google truncates titles at ~60 chars. Prefer "title | FRONTIX"; if that is
+ * too long drop the brand suffix (Google shows the site name anyway); if the
+ * title itself is still too long, cut at the last natural break.
+ */
+export function buildTitle(title: string): string {
+  const brandSuffix = new RegExp(`\\s*[|—–-]\\s*${SITE.name}.*$`);
+  const base = title.replace(brandSuffix, "").trim();
+  const withBrand = `${base} | ${SITE.name}`;
+  if (withBrand.length <= MAX_TITLE) return withBrand;
+  if (base.length <= MAX_TITLE) return base;
+  const head = base.slice(0, MAX_TITLE + 1);
+  let cutAt = -1;
+  for (const b of TITLE_BREAKS) cutAt = Math.max(cutAt, head.lastIndexOf(b));
+  if (cutAt < 40) cutAt = head.lastIndexOf(" ");
+  return base.slice(0, cutAt > 0 ? cutAt : MAX_TITLE).replace(/[,:;—–-]\s*$/, "");
+}
+
+export function Seo({ title, description: rawDescription, keywords, path = "/", jsonLd, noindex = false }: SeoProps) {
   const description = clampDescription(rawDescription);
   const { lang } = useLanguage();
 
   useEffect(() => {
-    const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+    const fullTitle = buildTitle(title);
     document.title = fullTitle;
 
     const url = `${SITE.url}${localizePath(lang, path)}`;
@@ -71,7 +94,9 @@ export function Seo({ title, description: rawDescription, keywords, path = "/", 
       document.head.appendChild(canonical);
     }
     canonical.setAttribute("href", url);
-  }, [title, description, keywords, path, lang]);
+
+    setMeta("name", "robots", noindex ? "noindex, follow" : "index, follow");
+  }, [title, description, keywords, path, lang, noindex]);
 
   // hreflang alternates so search engines know the uz/ru/en URLs are the same
   // page in different languages, not duplicate content.

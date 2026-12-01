@@ -531,6 +531,92 @@ export const blogPosts: BlogPost[] = [
         { question: "CRM'ni qanday tanlash kerak?", answer: "Jarayoningizni yozib chiqing: asosiy qadamlar tayyor tizimga sig'sa tayyorni, sig'masa maxsus tizimni tanlang." },
       ],
   },
+  {
+    slug: "google-yandex-xaritada-biznes-qanday-topiladi",
+    publishDate: "2026-12-01",
+    readMinutes: 4,
+    relatedService: "website-development",
+    "category": "Mahalliy SEO",
+  "title": "Biznesni Google va Yandex xaritada qanday topishadi",
+  "excerpt": "Mijoz «yaqin atrofdagi» xizmatni Google Xaritalar va Yandex Xaritalardan qidiradi; kartochkangiz to'ldirilgan, sharhlari bor va sayt bilan bog'langan bo'lsa, sizni birinchi topadi.",
+  "sections": [
+    {
+      "heading": "Nima uchun xarita kartochkasi saytdan oldin keladi",
+      "body": "Ko'p odam «Toshkentda sayt yaratish» yoki «yaqin atrofdagi restoran» deb qidirganda avval xaritadagi 3 ta natijani ko'radi, saytga keyin o'tadi. Kartochkangiz bo'lmasa yoki to'ldirilmagan bo'lsa, siz bu natijalarda umuman ko'rinmaysiz."
+    },
+    {
+      "heading": "Google Business Profile va Yandex Biznes",
+      "body": "Ikkala xizmat ham bepul. Google'da Business Profile, Yandex'da Yandex Biznes (Yandex Xaritalar) kartochkasini oching va tasdiqlang. Kartochkada kompaniya nomi, manzil, telefon, ish vaqti, xizmatlar va sayt havolasi bo'lishi kerak. O'zbekistonda Yandex ayniqsa rus tilida qidiruvchilar orasida keng ishlatiladi, shuning uchun ikkalasini ham yuritish kerak."
+    },
+    {
+      "heading": "Ma'lumot hamma joyda bir xil bo'lsin",
+      "body": "Nom, manzil va telefon (NAP) saytda, Google'da, Yandex'da, 2GIS'da va ijtimoiy tarmoqlarda bir xil yozilishi kerak. Farq bo'lsa, qidiruv tizimlari kompaniyaga ishonchni kamaytiradi."
+    },
+    {
+      "heading": "Sharhlar va rasmlar",
+      "body": "Mijozlardan rozilik bilan, xizmat tugagach, 1-2 jumlali sharh so'rang va barcha sharhlarga javob bering. Haqiqiy rasmlar (ofis, ish jarayoni, tayyor loyihalar) kartochkaga ishonch qo'shadi. Sharhni yolg'on yozish yoki sotib olish qoidaga zid, hisob bloklanishi mumkin."
+    },
+    {
+      "heading": "Sayt bilan bog'lash",
+      "body": "Kartochkadagi havola saytingizning mos sahifasiga olib borsin, sayt esa Organization sxemasi va kontaktlar orqali kartochkaga qaytsin. Sayt telefondan tez ochilishi va xizmat narxlarini ochiq ko'rsatishi so'rovlar sonini oshiradi."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Google Business Profile pullikmi?",
+      "answer": "Yo'q, Google Business Profile va Yandex Biznes kartochkasini ochish bepul."
+    },
+    {
+      "question": "Yandex'da ham ro'yxatdan o'tish kerakmi?",
+      "answer": "Ha, ko'p foydalanuvchi, ayniqsa rus tilida qidiruvchilar, Yandex Xaritalardan foydalanadi."
+    },
+    {
+      "question": "Natija qancha vaqtda ko'rinadi?",
+      "answer": "Kartochka tasdiqlangach ko'rina boshlaydi, lekin sharhlar va faollik bilan o'rin asta-sekin yaxshilanadi; aniq muddatni va'da qilib bo'lmaydi."
+    }
+  ]
+  },
+  {
+    slug: "telegram-bot-restoran-uchun-buyurtma-va-tolov",
+    publishDate: "2026-12-01",
+    readMinutes: 4,
+    relatedService: "telegram-bot",
+    "category": "Telegram bot",
+  "title": "Restoran uchun Telegram bot: buyurtma, bron va to'lov",
+  "excerpt": "Restoran Telegram boti mijozga menyuni ko'rsatadi, buyurtma va stol bronini qabul qiladi, to'lov havolasini yuboradi; FRONTIX'da Telegram bot $250 dan boshlanadi.",
+  "sections": [
+    {
+      "heading": "Bot restoranga nima beradi",
+      "body": "Mijoz Telegram'da botni ochib menyuni ko'radi, taom tanlaydi va buyurtma beradi yoki stol band qiladi. Administrator telefonda band bo'lmaydi, buyurtma esa to'g'ridan-to'g'ri xodimga yoki guruhga tushadi."
+    },
+    {
+      "heading": "Asosiy funksiyalar",
+      "body": "Menyu va rasmlar, savat, yetkazib berish yoki olib ketish tanlovi, stol bron qilish, aksiyalar haqida xabar va buyurtma holati haqida eslatma. Kerak bo'lsa, Click yoki Payme orqali to'lov ulanadi."
+    },
+    {
+      "heading": "QR-menyu va bot birga",
+      "body": "Zalda mijoz QR-kod orqali menyuni ochadi, bot esa uyga yetkazib berish va oldindan bron uchun ishlaydi. Ikkalasi bir xil menyudan foydalansa, narxni bir joyda yangilash kifoya."
+    },
+    {
+      "heading": "Narx va muddat",
+      "body": "FRONTIX'da Telegram bot $250 dan boshlanadi, QR-menyu $50 dan. Yakuniy narx funksiyalar soni va integratsiyalarga bog'liq; bepul konsultatsiyada aniq baho beriladi."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Restoran uchun bot qancha turadi?",
+      "answer": "FRONTIX'da Telegram bot $250 dan boshlanadi; yakuniy narx funksiyalarga bog'liq."
+    },
+    {
+      "question": "Botga to'lov ulash mumkinmi?",
+      "answer": "Ha, Click yoki Payme orqali to'lovni ulash mumkin."
+    },
+    {
+      "question": "Bot QR-menyuni almashtiradimi?",
+      "answer": "Yo'q, ular bir-birini to'ldiradi: QR-menyu zal uchun, bot yetkazib berish va bron uchun qulay."
+    }
+  ]
+  },
 ];
 
 const blogTranslations: Record<Exclude<Lang, "uz">, Record<string, BlogPostText>> = { ru: blogRu, en: blogEn };

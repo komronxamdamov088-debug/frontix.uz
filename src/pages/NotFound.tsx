@@ -9,7 +9,7 @@ export default function NotFound() {
 
   return (
     <>
-      <Seo title={t.notFound.title} description={t.notFound.description} path="/404" />
+      <Seo title={t.notFound.title} description={t.notFound.description} path="/404" noindex />
       <section className="flex min-h-[70vh] items-center py-32">
         <Container className="text-center">
           <span className="font-display text-7xl font-semibold text-brand-500/30 sm:text-8xl">
