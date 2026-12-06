@@ -68,6 +68,7 @@ interface Dictionary {
     previewTitle: string;
     previewDescription: string;
     viewAll: string;
+    backToAll: string;
     pageEyebrow: string;
     pageTitle: string;
     pageDescription: string;
@@ -521,6 +522,7 @@ export const translations: Record<Lang, Dictionary> = {
       previewTitle: "Loyihalaringiz ortida turgan jamoa",
       previewDescription: "Asoschilardan tortib dasturchi va dizaynerlargacha — har bir a'zo o'z sohasining ustasi.",
       viewAll: "Barcha jamoa a'zolari",
+      backToAll: "Barcha jamoa a'zolari",
       pageEyebrow: "Jamoa",
       pageTitle: "FRONTIX jamoasi bilan tanishing",
       pageDescription: "9 nafar mutaxassisdan iborat jamoamiz — asoschilar, dasturchilar, administrator, SMM-mutaxassis va dizayner.",
@@ -798,6 +800,7 @@ export const translations: Record<Lang, Dictionary> = {
       previewTitle: "Команда за вашими проектами",
       previewDescription: "От основателей до разработчиков и дизайнеров — каждый участник мастер своего дела.",
       viewAll: "Вся команда",
+      backToAll: "Вся команда",
       pageEyebrow: "Команда",
       pageTitle: "Познакомьтесь с командой FRONTIX",
       pageDescription: "Наша команда состоит из 9 специалистов — основатели, разработчики, администратор, SMM-специалист и дизайнер.",
@@ -1074,6 +1077,7 @@ export const translations: Record<Lang, Dictionary> = {
       previewTitle: "The team behind your projects",
       previewDescription: "From founders to developers and designers — every member is a master of their craft.",
       viewAll: "View all team members",
+      backToAll: "All team members",
       pageEyebrow: "Team",
       pageTitle: "Meet the FRONTIX team",
       pageDescription: "Our team of 9 specialists — founders, developers, an administrator, an SMM specialist and a designer.",

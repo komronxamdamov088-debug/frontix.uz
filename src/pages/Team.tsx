@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { Seo, breadcrumbJsonLd } from "@/components/Seo";
 import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Container";
@@ -6,6 +7,7 @@ import { TeamCard } from "@/components/ui/TeamCard";
 import { CTASection } from "@/components/sections/CTASection";
 import { team, type TeamCategory } from "@/data/team";
 import { useLanguage } from "@/context/LanguageContext";
+import { localizePath } from "@/i18n/langRoutes";
 import { cn } from "@/lib/utils";
 
 type FilterKey = TeamCategory | "all";
@@ -60,7 +62,9 @@ export default function Team() {
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {filtered.map((member, i) => (
-              <TeamCard key={member.slug} member={member} index={i} />
+              <Link key={member.slug} to={localizePath(lang, `/team/${member.slug}`)}>
+                <TeamCard member={member} index={i} />
+              </Link>
             ))}
           </div>
         </Container>

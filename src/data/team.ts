@@ -50,3 +50,7 @@ export const team: TeamMember[] = [
   { slug: "Boxodir-Komolov", name: "Boxodir Komolov", roleKey: "frontend", category: "developer", color: "amber" },
   { slug: "malika-rahimova", name: "Malika Rahimova", roleKey: "designer", category: "designer", color: "pink" },
 ];
+
+export function getTeamMember(slug: string): TeamMember | undefined {
+  return team.find((m) => m.slug === slug);
+}

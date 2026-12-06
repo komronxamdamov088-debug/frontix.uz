@@ -9,6 +9,7 @@ import { BLOG_ROUTES } from "./blogRoutes.mjs";
 import { PROJECT_ROUTES } from "./projectRoutes.mjs";
 import { PARTNER_PATHS } from "./partnerRoutes.mjs";
 import { SERVICE_PATHS } from "./serviceRoutes.mjs";
+import { TEAM_PATHS } from "./teamRoutes.mjs";
 
 // Keep in sync with SITE.url in src/data/site.ts (plain node script, no TS
 // loader, so this can't just import it).
@@ -19,6 +20,7 @@ const PAGES = [
   ...SERVICE_PATHS.map((path) => ({ path, priority: "0.9" })),
   { path: "/pricing", priority: "0.9" },
   { path: "/team", priority: "0.8" },
+  ...TEAM_PATHS.map((path) => ({ path, priority: "0.5" })),
   { path: "/partners", priority: "0.7" },
   ...PARTNER_PATHS.map((path) => ({ path, priority: "0.6" })),
   { path: "/about", priority: "0.7" },

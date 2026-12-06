@@ -6,6 +6,7 @@ import Home from "@/pages/Home";
 import Services from "@/pages/Services";
 import ServicePage from "@/pages/ServicePage";
 import Team from "@/pages/Team";
+import TeamMemberPage from "@/pages/TeamMemberPage";
 import Partners from "@/pages/Partners";
 import PartnerPage from "@/pages/PartnerPage";
 import About from "@/pages/About";
@@ -35,6 +36,7 @@ const PAGES: { path: string; element: ReactElement }[] = [
   { path: "/services/:slug", element: <ServicePage /> },
   { path: "/pricing", element: <Pricing /> },
   { path: "/team", element: <Team /> },
+  { path: "/team/:slug", element: <TeamMemberPage /> },
   { path: "/partners", element: <Partners /> },
   { path: "/partners/:slug", element: <PartnerPage /> },
   { path: "/about", element: <About /> },

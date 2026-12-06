@@ -12,6 +12,7 @@ import { BLOG_ROUTES } from "./blogRoutes.mjs";
 import { PROJECT_ROUTES } from "./projectRoutes.mjs";
 import { PARTNER_PATHS } from "./partnerRoutes.mjs";
 import { SERVICE_PATHS } from "./serviceRoutes.mjs";
+import { TEAM_PATHS } from "./teamRoutes.mjs";
 
 const PORT = 4321;
 const ROOT = process.cwd();
@@ -23,6 +24,7 @@ const PAGE_PATHS = [
   "/pricing",
   ...SERVICE_PATHS,
   "/team",
+  ...TEAM_PATHS,
   "/partners",
   ...PARTNER_PATHS,
   "/about",
