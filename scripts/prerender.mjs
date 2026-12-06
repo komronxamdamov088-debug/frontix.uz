@@ -117,7 +117,11 @@ async function run() {
         await page.goto(`http://localhost:${PORT}${url}`, { waitUntil: "networkidle", timeout: 30000 });
         // "attached", not the default "visible": visibility checks need a
         // rendered frame, which a background tab may not produce promptly.
-        await page.waitForSelector("footer", { state: "attached", timeout: 15000 });
+        // Bumped from 15s: with 841 routes across 4 concurrent workers (up from
+        // ~750), CPU contention on Vercel's build machine was pushing hydration
+        // past 15s on some routes (e.g. /team/:slug), burning a full retry cycle
+        // for no real reason. 30s matches the page.goto timeout above.
+        await page.waitForSelector("footer", { state: "attached", timeout: 30000 });
         await page.waitForTimeout(500);
         // Strip the splash screen and mark the document so a real browser's
         // hydration doesn't replay it over content that's already visible.
