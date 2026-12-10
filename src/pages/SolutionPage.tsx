@@ -214,7 +214,7 @@ export default function SolutionPage() {
         </Container>
       </section>
 
-      <RelatedGuides service={service.slug} limit={2} />
+      <RelatedGuides service={service.slug} limit={2} seed={industrySlug} />
 
       <CTASection />
     </>

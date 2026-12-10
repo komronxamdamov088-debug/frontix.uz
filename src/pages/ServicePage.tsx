@@ -313,7 +313,7 @@ export default function ServicePage() {
         </Container>
       </section>
 
-      <RelatedGuides service={service.slug} />
+      <RelatedGuides service={service.slug} limit={6} />
 
       <CTASection />
     </>

@@ -142,7 +142,7 @@ export default function BlogPost() {
         </Container>
       </section>
 
-      <RelatedGuides service={post.relatedService} excludeSlug={post.slug} />
+      <RelatedGuides service={post.relatedService} excludeSlug={post.slug} seed={post.slug} />
 
       <CTASection />
     </>

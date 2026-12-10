@@ -24,6 +24,13 @@ export default function TeamMemberPage() {
   const role = t.team.roles[member.roleKey];
   const bio = t.team.bios[member.roleKey];
   const others = team.filter((m) => m.slug !== member.slug && !m.hiddenInAll).slice(0, 3);
+  // Short bios gave 46-85 char meta descriptions; prefix name + company context so snippets are 110-160 chars.
+  const seoSuffix: Record<typeof lang, string> = {
+    uz: "— FRONTIX jamoasi a'zosi, Toshkentdagi IT kompaniya.",
+    ru: "— участник команды FRONTIX, IT-компании в Ташкенте.",
+    en: "— member of the FRONTIX team, an IT company in Tashkent.",
+  };
+  const seoDescription = `${member.name} ${seoSuffix[lang]} ${bio}`;
 
   const jsonLd = [
     breadcrumbJsonLd(
@@ -48,7 +55,7 @@ export default function TeamMemberPage() {
 
   return (
     <>
-      <Seo title={`${member.name} — ${role} | FRONTIX`} description={bio} keywords={`${member.name}, ${role}, FRONTIX, ${t.nav.team}`} path={path} jsonLd={jsonLd} />
+      <Seo title={`${member.name} — ${role} | FRONTIX`} description={seoDescription} keywords={`${member.name}, ${role}, FRONTIX, ${t.nav.team}`} path={path} jsonLd={jsonLd} />
 
       <section className="relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-20">
         <Container className="relative">

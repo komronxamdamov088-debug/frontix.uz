@@ -19,14 +19,24 @@ interface RelatedGuidesProps {
   /** Exclude the post the reader is already on. */
   excludeSlug?: string;
   limit?: number;
+  /** Per-page seed: rotates the order so links spread over all guides instead of always the first few. */
+  seed?: string;
+}
+
+function rotate<T>(items: T[], seed: string): T[] {
+  if (items.length < 2 || !seed) return items;
+  let h = 0;
+  for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const o = h % items.length;
+  return [...items.slice(o), ...items.slice(0, o)];
 }
 
 /** Internal links from service/solution/blog pages into the blog (and between posts). */
-export function RelatedGuides({ service, excludeSlug, limit = 3 }: RelatedGuidesProps) {
+export function RelatedGuides({ service, excludeSlug, limit = 3, seed = "" }: RelatedGuidesProps) {
   const { lang } = useLanguage();
   const all = getBlogPosts(lang).filter((p) => p.slug !== excludeSlug);
-  const same = all.filter((p) => p.relatedService === service);
-  const rest = all.filter((p) => p.relatedService !== service);
+  const same = rotate(all.filter((p) => p.relatedService === service), seed);
+  const rest = rotate(all.filter((p) => p.relatedService !== service), seed);
   const posts = [...same, ...rest].slice(0, limit);
   if (posts.length === 0) return null;
 
