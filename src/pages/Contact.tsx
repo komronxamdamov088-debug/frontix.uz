@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from "react";
+import { useSearchParams } from "react-router-dom";
 import { getAttribution } from "@/lib/attribution";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, Phone, Mail, MapPin, CheckCircle2, ArrowRight, Loader2 } from "lucide-react";
+import { Send, Phone, Mail, MapPin, CheckCircle2, ArrowRight, Gift, Loader2 } from "lucide-react";
 import { Seo, breadcrumbJsonLd } from "@/components/Seo";
 import { PageHero } from "@/components/sections/PageHero";
 import { FaqSection, faqJsonLd } from "@/components/sections/FaqSection";
@@ -10,6 +11,8 @@ import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { services } from "@/data/services";
 import { SITE } from "@/data/site";
+import { useSeason } from "@/context/SeasonContext";
+import { OFFERS } from "@/lib/season";
 import { useLanguage } from "@/context/LanguageContext";
 import { cn } from "@/lib/utils";
 import type { Lang } from "@/i18n/translations";
@@ -46,11 +49,25 @@ function isValidPhone(phone: string) {
 
 export default function Contact() {
   const { t, lang } = useLanguage();
+  const { promoOpen } = useSeason();
+  const [searchParams] = useSearchParams();
+  const campaign = promoOpen ? searchParams.get("aksiya") : null;
+  const isPromo = campaign === "yangi-yil";
+  const isOffer = campaign === "chegirma";
+  const offerOptions = OFFERS.map((o) => `${t.offers.items[o.key].name}: $${o.price}`);
+  const serviceOptions = isPromo
+    ? Object.values(t.promo.items)
+    : isOffer
+      ? offerOptions
+      : services.map((s) => t.services[s.slug].title);
+  const requestedOffer = isOffer ? OFFERS.findIndex((o) => o.key === searchParams.get("xizmat")) : -1;
+  const defaultService = serviceOptions[Math.max(requestedOffer, 0)];
+  const banner = isPromo ? t.promo : isOffer ? t.offers : null;
   const initialState: FormState = {
     name: "",
     phone: "",
     telegram: "",
-    service: t.services[services[0].slug].title,
+    service: defaultService,
     message: "",
   };
   const [form, setForm] = useState<FormState>(initialState);
@@ -59,6 +76,14 @@ export default function Contact() {
   const [failed, setFailed] = useState(false);
   const [phoneTouched, setPhoneTouched] = useState(false);
   const phoneValid = isValidPhone(form.phone);
+  // The options change with the language and when entering/leaving promo mode.
+  const service = serviceOptions.includes(form.service) ? form.service : defaultService;
+  // Marks campaign leads in Telegram: giveaway entries go to the draw, discount orders don't.
+  const leadService = isPromo
+    ? `🎁 YANGI YIL AKSIYASI: ${service}`
+    : isOffer
+      ? `🏷️ YANGI YIL CHEGIRMASI: ${service}`
+      : service;
 
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) =>
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -69,7 +94,7 @@ export default function Contact() {
       `Ism: ${form.name}`,
       `Telefon: ${form.phone}`,
       form.telegram ? `Telegram: ${form.telegram}` : null,
-      `Xizmat: ${form.service}`,
+      `Xizmat: ${leadService}`,
       `Loyiha tavsifi: ${form.message}`,
     ]
       .filter(Boolean)
@@ -91,11 +116,11 @@ export default function Contact() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, ...getAttribution() }),
+        body: JSON.stringify({ ...form, service: leadService, ...getAttribution() }),
       });
       if (!res.ok) throw new Error("request failed");
       setSubmitted(true);
-      setForm({ ...initialState, service: t.services[services[0].slug].title });
+      setForm(initialState);
       setPhoneTouched(false);
     } catch {
       setFailed(true);
@@ -219,6 +244,15 @@ export default function Contact() {
                     onSubmit={handleSubmit}
                     className="grid grid-cols-1 gap-5 sm:grid-cols-2"
                   >
+                    {banner && (
+                      <div className="flex items-start gap-3 rounded-2xl border border-brand-500/25 bg-brand-500/[0.07] p-4 sm:col-span-2">
+                        <Gift size={20} className="mt-0.5 shrink-0 text-brand-500" />
+                        <div>
+                          <h2 className="font-semibold">{banner.formTitle}</h2>
+                          <p className="mt-1 text-sm leading-relaxed text-ink/65 dark:text-paper/65">{banner.formNote}</p>
+                        </div>
+                      </div>
+                    )}
                     <Field label={t.contact.labels.name} htmlFor="name" className="sm:col-span-1">
                       <input
                         id="name"
@@ -261,9 +295,9 @@ export default function Contact() {
                     <Field label={t.contact.labels.service} htmlFor="service" className="sm:col-span-1">
                       <Select
                         id="service"
-                        value={form.service}
+                        value={service}
                         onChange={(value) => update("service", value)}
-                        options={services.map((s) => ({ value: t.services[s.slug].title, label: t.services[s.slug].title }))}
+                        options={serviceOptions.map((title) => ({ value: title, label: title }))}
                         className={inputClass}
                       />
                     </Field>
@@ -275,7 +309,7 @@ export default function Contact() {
                         rows={5}
                         value={form.message}
                         onChange={(e) => update("message", e.target.value)}
-                        placeholder={t.contact.placeholders.message}
+                        placeholder={banner ? t.promo.messagePlaceholder : t.contact.placeholders.message}
                         className={`${inputClass} resize-none`}
                       />
                     </Field>

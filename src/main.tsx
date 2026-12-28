@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { SeasonProvider } from "@/context/SeasonContext";
 import App, { SolutionPage, isSolutionPagePath } from "./App.tsx";
 import "./index.css";
 import { captureAttribution } from "@/lib/attribution";
@@ -15,7 +16,9 @@ function render() {
       <BrowserRouter>
         <ThemeProvider>
           <LanguageProvider>
-            <App />
+            <SeasonProvider>
+              <App />
+            </SeasonProvider>
           </LanguageProvider>
         </ThemeProvider>
       </BrowserRouter>

@@ -14,12 +14,16 @@ import {
   Info,
   Users,
   Handshake,
+  Snowflake,
   type LucideProps,
 } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
+import { SantaHat } from "@/components/season/Decor";
+import { Garland } from "@/components/season/Garland";
+import { useSeason } from "@/context/SeasonContext";
 import { useTheme } from "@/context/ThemeContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { stripLangPrefix } from "@/i18n/langRoutes";
@@ -224,6 +228,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const { t } = useLanguage();
+  const { phase, enabled, showNewYear, toggleSeason } = useSeason();
 
   const { pathname: rawPathname } = useLocation();
   const pathname = stripLangPrefix(rawPathname);
@@ -275,9 +280,11 @@ export function Navbar() {
           : "bg-transparent border-b border-transparent",
       )}
     >
-      <Container className="flex h-18 items-center justify-between py-4">
-        <Link to="/" onClick={() => setOpen(false)} aria-label="FRONTIX">
+      {showNewYear && <Garland hidden={scrolled || open} />}
+      <Container className="relative flex h-18 items-center justify-between py-4">
+        <Link to="/" onClick={() => setOpen(false)} aria-label="FRONTIX" className="relative">
           <Logo />
+          {showNewYear && <SantaHat className="-left-2 -top-3 w-6 -rotate-12" />}
         </Link>
 
         <nav className="hidden lg:flex items-center gap-1">
@@ -305,6 +312,20 @@ export function Navbar() {
 
         <div className="hidden lg:flex items-center gap-2">
           <LanguageSwitcher />
+          {phase !== "off" && (
+            <button
+              onClick={toggleSeason}
+              aria-label={t.season.toggle}
+              aria-pressed={enabled}
+              title={t.season.toggle}
+              className={cn(
+                "flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-ink/[0.04] dark:hover:bg-white/[0.06]",
+                enabled ? "text-brand-500" : "text-ink/40 dark:text-paper/40",
+              )}
+            >
+              <Snowflake size={18} />
+            </button>
+          )}
           <button
             onClick={toggleTheme}
             aria-label="Theme"
@@ -318,6 +339,20 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">
+          {phase !== "off" && (
+            <button
+              onClick={toggleSeason}
+              aria-label={t.season.toggle}
+              aria-pressed={enabled}
+              title={t.season.toggle}
+              className={cn(
+                "flex h-10 w-10 items-center justify-center rounded-full transition-colors",
+                enabled ? "text-brand-500" : "text-ink/40 dark:text-paper/40",
+              )}
+            >
+              <Snowflake size={18} />
+            </button>
+          )}
           <button
             onClick={toggleTheme}
             aria-label="Theme"

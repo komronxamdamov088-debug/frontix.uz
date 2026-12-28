@@ -1,9 +1,12 @@
 import { motion } from "framer-motion";
 import { Globe, Send, QrCode, TrendingUp } from "lucide-react";
+import { SnowCap } from "@/components/season/Decor";
+import { useSeason } from "@/context/SeasonContext";
 import { useLanguage } from "@/context/LanguageContext";
 
 export function HeroVisual() {
   const { t } = useLanguage();
+  const { showWinter } = useSeason();
 
   return (
     <div className="relative mx-auto w-full max-w-[420px] lg:mx-0">
@@ -57,6 +60,17 @@ export function HeroVisual() {
           </div>
         </div>
       </motion.div>
+
+      {showWinter && (
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="absolute inset-x-0 top-0"
+        >
+          <SnowCap className="-top-3.5 left-0" />
+        </motion.div>
+      )}
 
       <motion.div
         initial={{ opacity: 0, x: 16, y: -12 }}

@@ -1,12 +1,15 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Snowflake, Sparkles } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
+import { useSeason } from "@/context/SeasonContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { HeroVisual } from "./HeroVisual";
 
 export function Hero() {
   const { t } = useLanguage();
+  const { showNewYear, year, daysLeft } = useSeason();
+  const BadgeIcon = showNewYear ? Snowflake : Sparkles;
 
   return (
     <section className="relative overflow-hidden pt-36 pb-24 sm:pt-44 sm:pb-32">
@@ -25,8 +28,12 @@ export function Hero() {
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
               className="mb-8 inline-flex items-center gap-2 rounded-full border border-ink/10 dark:border-white/15 bg-paper/60 dark:bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.16em] text-ink/60 dark:text-paper/60 backdrop-blur-sm"
             >
-              <Sparkles size={13} className="text-brand-500" />
-              {t.hero.badge}
+              <BadgeIcon size={13} className="shrink-0 text-brand-500" />
+              {!showNewYear
+                ? t.hero.badge
+                : daysLeft > 0
+                  ? t.season.countdown(year, daysLeft)
+                  : t.season.greeting(year)}
             </motion.div>
 
             <motion.h1

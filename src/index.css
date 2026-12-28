@@ -56,6 +56,15 @@
       transform: translateY(-12px);
     }
   }
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
   @keyframes marquee {
     from {
       transform: translateX(0);
@@ -102,6 +111,16 @@
 @layer utilities {
   .container-frontix {
     @apply mx-auto w-full max-w-[1240px] px-6 sm:px-8 lg:px-10;
+  }
+
+  .garland-bulb {
+    animation: twinkle 3.5s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .garland-bulb {
+      animation: none;
+    }
   }
 
   .text-balance {

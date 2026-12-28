@@ -1,5 +1,7 @@
 import { Seo } from "@/components/Seo";
 import { Hero } from "@/components/sections/home/Hero";
+import { NewYearPromo } from "@/components/season/NewYearPromo";
+import { NewYearOffers } from "@/components/season/NewYearOffers";
 import { ServicesMarquee } from "@/components/sections/home/ServicesMarquee";
 import { ServicesPreview } from "@/components/sections/home/ServicesPreview";
 import { ProductsShowcase } from "@/components/sections/home/ProductsShowcase";
@@ -48,6 +50,8 @@ export default function Home() {
       <Seo title={t.meta.title} description={t.meta.description} keywords={t.meta.keywords} path="/" jsonLd={[faqJsonLd(lang), productsJsonLd(lang)]} />
       <Hero />
       <ServicesMarquee />
+      <NewYearPromo />
+      <NewYearOffers />
       <ServicesPreview />
       <ProductsShowcase />
       <WhyFrontix />

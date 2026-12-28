@@ -3,6 +3,7 @@ import { Send, Mail } from "lucide-react";
 import { InstagramIcon } from "@/components/icons/InstagramIcon";
 import { Logo } from "@/components/ui/Logo";
 import { Container } from "@/components/ui/Container";
+import { WinterLandscape } from "@/components/season/Decor";
 import { SITE } from "@/data/site";
 import { services } from "@/data/services";
 import { useLanguage } from "@/context/LanguageContext";
@@ -130,6 +131,7 @@ export function Footer() {
           <p className="text-xs text-ink/40 dark:text-paper/40">{t.footer.tagline}</p>
         </div>
       </Container>
+      <WinterLandscape />
     </footer>
   );
 }

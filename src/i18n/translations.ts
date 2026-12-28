@@ -140,6 +140,32 @@ interface Dictionary {
   };
   footer: { description: string; navTitle: string; contactTitle: string; rights: string; tagline: string };
   cookieConsent: { message: string; learnMore: string; accept: string };
+  season: {
+    countdown: (year: number, days: number) => string;
+    greeting: (year: number) => string;
+    toggle: string;
+  };
+  promo: {
+    eyebrow: string;
+    title: string;
+    titleHighlight: string;
+    description: string;
+    items: { website: string; bot: string; crm: string; app: string };
+    terms: string[];
+    cta: string;
+    formTitle: string;
+    formNote: string;
+    messagePlaceholder: string;
+  };
+  offers: {
+    title: string;
+    description: string;
+    oldPrice: string;
+    items: Record<"website" | "qr" | "admin", { name: string; description: string }>;
+    cta: string;
+    formTitle: string;
+    formNote: string;
+  };
   notFound: { title: string; description: string; back: string };
   frx: {
     name: string;
@@ -646,6 +672,40 @@ export const translations: Record<Lang, Dictionary> = {
       learnMore: "Batafsil",
       accept: "Roziman",
     },
+    season: {
+      countdown: (year, days) => `Yangi ${year}-yilga ${days} kun qoldi`,
+      greeting: (year) => `Yangi ${year}-yilingiz muborak!`,
+      toggle: "Qishki bezak",
+    },
+    promo: {
+      eyebrow: "Yangi yil aksiyasi",
+      title: "10 ta biznesga IT yechim:",
+      titleHighlight: "0 so'm",
+      description: "Yangi yilga sovg'amiz: 10 ta biznesga bittadan IT yechimni bepul yasab beramiz. Birini tanlang va ariza qoldiring.",
+      items: { website: "Veb-sayt", bot: "Telegram bot", crm: "CRM", app: "Mobil ilova" },
+      terms: [
+        "Ishlab chiqish, domen va hosting bepul",
+        "Arizalar 2027-yil 31-yanvargacha qabul qilinadi",
+        "10 ta g'olib qur'a orqali aniqlanadi",
+      ],
+      cta: "Qatnashish",
+      formTitle: "Yangi yil aksiyasiga ariza",
+      formNote: "31-yanvargacha ariza qoldiring. 10 ta g'olibni qur'a orqali aniqlaymiz va o'zimiz bog'lanamiz.",
+      messagePlaceholder: "Biznesingiz nomi, sohasi va sizga nima kerakligi...",
+    },
+    offers: {
+      title: "Bepul 10 talikka kirmaganlar uchun Yangi yil chegirmalari",
+      description: "Qur'a natijasini kutish shart emas. Chegirmali narxlar 2027-yil 31-yanvargacha hamma uchun amal qiladi.",
+      oldPrice: "Oldingi narxi",
+      items: {
+        website: { name: "Veb-sayt", description: "Biznesingiz uchun zamonaviy sayt." },
+        qr: { name: "QR menyu", description: "Mijozlar QR kodni skanerlab ochadigan raqamli menyu." },
+        admin: { name: "Administrator paneli", description: "Sayt, QR menyu va barcha sozlamalarni bir joydan boshqarasiz." },
+      },
+      cta: "Buyurtma berish",
+      formTitle: "Yangi yil chegirmasi bilan buyurtma",
+      formNote: "Chegirmali narx 31-yanvargacha qoldirilgan arizalar uchun amal qiladi.",
+    },
     notFound: {
       title: "Sahifa topilmadi",
       description: "Siz qidirayotgan sahifa mavjud emas yoki ko'chirilgan bo'lishi mumkin.",
@@ -923,6 +983,43 @@ export const translations: Record<Lang, Dictionary> = {
       learnMore: "Подробнее",
       accept: "Принять",
     },
+    season: {
+      countdown: (year, days) => {
+        const word = { one: "день", few: "дня" }[new Intl.PluralRules("ru").select(days) as string] ?? "дней";
+        return `До Нового ${year} года ${days} ${word}`;
+      },
+      greeting: (year) => `С Новым ${year} годом!`,
+      toggle: "Зимнее оформление",
+    },
+    promo: {
+      eyebrow: "Новогодняя акция",
+      title: "IT-решение для 10 бизнесов за",
+      titleHighlight: "0 сумов",
+      description: "Наш новогодний подарок: бесплатно сделаем по одному IT-решению для 10 бизнесов. Выберите своё и оставьте заявку.",
+      items: { website: "Веб-сайт", bot: "Telegram-бот", crm: "CRM", app: "Мобильное приложение" },
+      terms: [
+        "Разработка, домен и хостинг бесплатно",
+        "Заявки принимаем до 31 января 2027 года",
+        "10 победителей определит жеребьёвка",
+      ],
+      cta: "Участвовать",
+      formTitle: "Заявка на новогоднюю акцию",
+      formNote: "Оставьте заявку до 31 января. 10 победителей определим жеребьёвкой и свяжемся с ними сами.",
+      messagePlaceholder: "Название бизнеса, сфера и что вам нужно...",
+    },
+    offers: {
+      title: "Новогодние скидки для тех, кто не попал в число 10",
+      description: "Ждать жеребьёвки не нужно. Цены со скидкой действуют для всех до 31 января 2027 года.",
+      oldPrice: "Прежняя цена",
+      items: {
+        website: { name: "Веб-сайт", description: "Современный сайт для вашего бизнеса." },
+        qr: { name: "QR-меню", description: "Цифровое меню, которое гости открывают по QR-коду." },
+        admin: { name: "Администратор-панель", description: "Управление сайтом, QR-меню и всеми настройками в одном месте." },
+      },
+      cta: "Заказать",
+      formTitle: "Заказ с новогодней скидкой",
+      formNote: "Цена со скидкой действует для заявок, оставленных до 31 января.",
+    },
     notFound: {
       title: "Страница не найдена",
       description: "Страница, которую вы ищете, не существует или была перемещена.",
@@ -1199,6 +1296,40 @@ export const translations: Record<Lang, Dictionary> = {
       message: "We use cookies to make the site work smoothly.",
       learnMore: "Learn more",
       accept: "Accept",
+    },
+    season: {
+      countdown: (year, days) => `${days} ${days === 1 ? "day" : "days"} until ${year}`,
+      greeting: (year) => `Happy New Year ${year}!`,
+      toggle: "Winter decorations",
+    },
+    promo: {
+      eyebrow: "New Year giveaway",
+      title: "An IT solution for 10 businesses for",
+      titleHighlight: "0 UZS",
+      description: "Our New Year gift: we'll build one IT solution each for 10 businesses, free of charge. Pick yours and apply.",
+      items: { website: "Website", bot: "Telegram bot", crm: "CRM", app: "Mobile app" },
+      terms: [
+        "Development, domain and hosting are free",
+        "Applications are open until January 31, 2027",
+        "10 winners are picked in a random draw",
+      ],
+      cta: "Enter the giveaway",
+      formTitle: "New Year giveaway application",
+      formNote: "Apply by January 31. We'll draw 10 winners at random and contact them ourselves.",
+      messagePlaceholder: "Your business name, industry and what you need...",
+    },
+    offers: {
+      title: "New Year discounts if you're not among the 10 winners",
+      description: "No need to wait for the draw. These prices are open to everyone until January 31, 2027.",
+      oldPrice: "Previous price",
+      items: {
+        website: { name: "Website", description: "A modern website for your business." },
+        qr: { name: "QR menu", description: "A digital menu your guests open by scanning a QR code." },
+        admin: { name: "Admin panel", description: "Manage your website, QR menu and all settings in one place." },
+      },
+      cta: "Order now",
+      formTitle: "Order with the New Year discount",
+      formNote: "The discounted price applies to requests sent by January 31.",
     },
     notFound: {
       title: "Page not found",

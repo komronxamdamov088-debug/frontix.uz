@@ -155,6 +155,10 @@ async function run() {
       Array.from({ length: CONCURRENCY }, async () => {
         const browser = await launchBrowser(chromium);
         const page = await browser.newPage();
+        // Keep date-based seasonal decor (src/lib/season.ts) out of the static HTML.
+        await page.addInitScript(() => {
+          window.__PRERENDER__ = true;
+        });
         while (queue.length > 0) await capture(page, queue.shift());
         await browser.close();
       }),
